@@ -1,0 +1,225 @@
+/* Frontline Leadership Toolkit | Nick Stauffer
+   Built on the Nick Stauffer (Fieldwork) design system.
+   ------------------------------------------------------------------
+   TOKENS: change values here, not in the rules below.
+   ------------------------------------------------------------------ */
+:root {
+  /* Grounds */
+  --paper: #e6ecf2;
+  --paper-2: #d9e2eb;
+  --white: #ffffff;
+  --panel: #f2f5f9;
+
+  /* Ink */
+  --ink: #0d1b2a;
+  --ink-2: #1c2d42;
+  --muted: #3b4b5e;
+  --soft: #a9b8c8;
+  --line: #c9d5e1;
+
+  /* Signal. accent is for fills only (and text on ink).
+     accent-text is for orange text and marks on light grounds. */
+  --accent: #ff6b35;
+  --accent-text: #b33a0c;
+
+  /* Type */
+  --font-display: Anton, "Arial Narrow", Impact, sans-serif;
+  --font-sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Space and layout */
+  --edge: 1440px;
+  --measure: 42rem;
+  --content: 780px;
+  --gutter: clamp(20px, 5vw, 72px);
+  --section: clamp(56px, 8vw, 88px);
+  --grid: 48px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--font-sans);
+  overflow-wrap: break-word;
+}
+h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; }
+a { color: inherit; text-underline-offset: .2em; }
+a:hover { color: var(--accent-text); }
+:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 4px; }
+.on-dark :focus-visible { outline-color: var(--accent); }
+
+.wrap { width: min(100%, var(--edge)); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: var(--section); }
+
+.skip {
+  position: absolute; left: 1rem; top: 0; z-index: 100;
+  transform: translateY(-150%);
+  background: var(--ink); color: var(--paper);
+  padding: .75rem 1rem; font-weight: 700;
+}
+.skip:focus { transform: none; color: var(--paper); }
+
+.label {
+  font: 400 .8125rem/1.5 var(--font-mono);
+  letter-spacing: .02em; text-transform: uppercase; color: var(--muted);
+}
+.label--accent { color: var(--accent-text); }
+
+.grid-bg {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: var(--grid) var(--grid);
+}
+
+/* ---------- Header ---------- */
+.header { background: var(--paper); border-bottom: 1px solid var(--ink); }
+.header .wrap {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: .25rem 2rem; padding-block: .85rem;
+}
+.brand { display: flex; flex-direction: column; gap: .2rem; }
+.brand a {
+  display: inline-flex; align-items: center; gap: .75rem;
+  font: 400 1.5rem/1 var(--font-display); text-transform: uppercase; text-decoration: none;
+}
+/* The one orange signal square on the page */
+.brand a::before { content: ""; width: 1.6rem; height: 1.6rem; background: var(--accent); flex: none; }
+.brand .label { padding-left: 2.35rem; }
+.nav ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+.nav a {
+  display: inline-block; padding-block: .75rem; min-height: 44px;
+  font: 400 .875rem/1.4 var(--font-mono); text-decoration: none;
+}
+.nav a:hover { text-decoration: underline; }
+
+/* ---------- Hero ---------- */
+.hero { border-bottom: 1px solid var(--ink); }
+.hero .wrap { padding-block: clamp(3rem, 7vw, 6rem) clamp(3rem, 6vw, 4.5rem); }
+.hero h1 {
+  max-width: 12ch;
+  margin-top: 1.5rem;
+  font: 400 clamp(2.75rem, 9vw + 1rem, 7rem)/.92 var(--font-display);
+  text-transform: uppercase; letter-spacing: -.01em;
+}
+.lede {
+  max-width: var(--measure); margin-top: 1.75rem;
+  font-size: clamp(1.125rem, 1rem + .6vw, 1.35rem); line-height: 1.5;
+}
+.lede-box {
+  max-width: var(--measure); margin-top: 1.75rem;
+  background: var(--white); border: 1px solid var(--ink); padding: 1.25rem 1.5rem;
+}
+.lede-box .lede { margin-top: 0; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2rem; }
+.btn {
+  display: inline-flex; align-items: center; gap: .6rem;
+  min-height: 3.25rem; padding: 0 1.5rem;
+  background: var(--ink); color: var(--paper);
+  font-weight: 700; text-decoration: none;
+  border: 0; font-family: inherit; font-size: 1rem; cursor: pointer;
+  transition: background .2s var(--ease), color .2s var(--ease);
+}
+.btn:hover { background: var(--accent-text); color: var(--white); }
+.btn--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.btn--ghost:hover { background: var(--ink); color: var(--paper); }
+.text-link { font-weight: 700; padding-block: .75rem; }
+
+/* ---------- Section headings ---------- */
+.section-head { max-width: var(--measure); }
+.section-head h2 {
+  margin-top: .75rem;
+  font: 700 clamp(1.75rem, 1.2rem + 2vw, 2.4rem)/1.1 var(--font-sans); letter-spacing: -.02em;
+}
+.section-head p:not(.label) { margin-top: 1rem; font-size: 1.125rem; }
+h3 { font: 700 clamp(1.35rem, 1.1rem + 1vw, 1.65rem)/1.12 var(--font-sans); letter-spacing: -.02em; }
+
+/* ---------- Handoff card ---------- */
+.tool-grid {
+  display: grid; gap: 2rem; margin-top: 2.5rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 1000px) {
+  .tool-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; }
+}
+.card { background: var(--white); border: 1px solid var(--ink); }
+.card__head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem;
+  padding: 1rem 1.5rem; border-bottom: 1px solid var(--ink); background: var(--ink); color: var(--paper);
+}
+.card__head .label { color: var(--soft); }
+.card__title { font: 400 1.5rem/1 var(--font-display); text-transform: uppercase; }
+.prompts { list-style: none; padding: 0; counter-reset: prompt; }
+.prompt {
+  counter-increment: prompt;
+  display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0 1rem;
+  padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--line);
+}
+.prompt:last-child { border-bottom: 0; }
+.prompt::before {
+  content: counter(prompt, decimal-leading-zero);
+  font: 600 .9375rem/1.6 var(--font-mono); color: var(--muted);
+  border-right: 1px solid var(--line);
+}
+.prompt__q { font-weight: 700; font-size: 1.125rem; line-height: 1.35; }
+.prompt__hint { margin-top: .2rem; color: var(--muted); }
+.write-line { display: block; height: 2rem; border-bottom: 1px solid var(--soft); }
+.card__foot {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem;
+  padding: 1.25rem 1.5rem; border-top: 1px solid var(--ink); background: var(--panel);
+}
+.card__foot .btn { min-height: 2.75rem; padding: 0 1.1rem; font-size: .9375rem; }
+.status { flex-basis: 100%; min-height: 1.5em; font: 400 .875rem/1.5 var(--font-mono); color: var(--muted); }
+.status:empty { min-height: 0; }
+
+/* ---------- Worked example ---------- */
+.example { background: var(--panel); border: 1px solid var(--ink); border-top: 4px solid var(--ink); padding: 1.5rem; }
+.example h3 { margin-top: .5rem; }
+.example .note { margin-top: .75rem; color: var(--muted); font-size: .9375rem; }
+.example dl { margin-top: 1.25rem; }
+.example dt { margin-top: 1rem; font: 400 .8125rem/1.5 var(--font-mono); text-transform: uppercase; letter-spacing: .02em; color: var(--muted); }
+.example dt:first-child { margin-top: 0; }
+.example dd { margin-top: .15rem; }
+
+/* ---------- About ---------- */
+.about { background: var(--paper-2); border-block: 1px solid var(--ink); }
+.about .section-head p:not(.label) { font-size: 1.125rem; }
+.about .next { margin-top: 1.75rem; max-width: var(--measure); font-size: 1.125rem; }
+.about .next a { font-weight: 700; }
+
+/* ---------- Footer ---------- */
+.footer { background: var(--ink); color: var(--paper); }
+.footer .wrap {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: .75rem 2rem; padding-block: 1.75rem;
+}
+.footer__brand { font: 400 1.4rem/1 var(--font-display); text-transform: uppercase; }
+.footer ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; font: .875rem/1.5 var(--font-mono); }
+.footer a { text-decoration: none; display: inline-block; padding-block: .6rem; }
+.footer a:hover { color: var(--accent); text-decoration: underline; }
+
+/* ---------- Motion (opt in only) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .hero h1 { animation: rise .8s var(--ease) both; }
+  @keyframes rise { from { transform: translateY(.35em); } to { transform: none; } }
+}
+
+/* ---------- Print: just the card and example ---------- */
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .skip, .header, .hero, .about, .footer, .card__foot, .section-head p:not(.label) { display: none !important; }
+  .section { padding: 0; }
+  .tool-grid { display: block; margin-top: 0; }
+  .card { border-color: #000; break-inside: avoid; }
+  .card__head { background: #fff; color: #000; }
+  .card__head .label { color: #000; }
+  .write-line { height: 2.6rem; border-color: #000; }
+  .example { margin-top: 1rem; break-inside: avoid; border-color: #000; }
+}
